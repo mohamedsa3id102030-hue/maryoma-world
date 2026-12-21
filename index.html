@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عالمنا الخاص ❤️ | مريومه</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo, Amiri & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --champagne: #f3d5a5;
+      --burgundy-rose: #e11d48;
+      --bg-burgundy-deep: #140206;
+      --bg-burgundy-mid: #2b050d;
+      --bg-burgundy-rich: #4a0716;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 50% 8%, rgba(127, 13, 38, 0.72) 0%, rgba(56, 5, 16, 0.92) 45%, #140206 100%);
+      color: #fff5f6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-editorial {
+      font-family: 'Amiri', Georgia, serif;
+    }
+
+    .champagne-text {
+      background: linear-gradient(125deg, #fff5e2 0%, #f3d5a5 46%, #fda4af 80%, #d49b4b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .burgundy-card {
+      background: linear-gradient(155deg, rgba(84, 9, 25, 0.82) 0%, rgba(28, 3, 9, 0.94) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(243, 213, 165, 0.24);
+      box-shadow:
+        0 24px 60px -22px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(255, 243, 220, 0.14);
+    }
+
+    /* Soft burgundy-gold aura behind the love letter */
+    #letterSection {
+      position: relative;
+    }
+    #letterSection::before {
+      content: "";
+      position: absolute;
+      inset: -26px;
+      border-radius: 2.6rem;
+      background: radial-gradient(circle at 50% 50%, rgba(243, 213, 165, 0.22), rgba(159, 18, 57, 0.14) 58%, transparent 82%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Reading Mode Dimmer */
+    .reading-dim {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 1, 3, 0.88);
+      backdrop-filter: blur(6px);
+      z-index: 35;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    body.reading-active .reading-dim {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    body.reading-active #letterSection {
+      z-index: 40;
+      box-shadow: 0 0 0 1px rgba(243, 213, 165, 0.58), 0 32px 85px rgba(0, 0, 0, 0.96);
+    }
+
+    /* Letter Drawer */
+    .letter-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .letter-drawer.open {
+      grid-template-rows: 1fr;
+    }
+    .letter-drawer > div {
+      overflow: hidden;
+    }
+
+    /* Spinning Vinyl */
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin {
+      animation: spinVinyl 7s linear infinite;
+      animation-play-state: paused;
+    }
+    .vinyl-spin.playing {
+      animation-play-state: running;
+    }
+
+    /* Equalizer Bars */
+    .eq-bar {
+      width: 4px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(to top, #9f1239, #f3d5a5);
+      transition: height 0.2s ease;
+    }
+    .eq-playing .eq-bar {
+      animation: eqBounce 0.8s ease-in-out infinite alternate;
+    }
+    .eq-playing .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+    .eq-playing .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+    .eq-playing .eq-bar:nth-child(4) { animation-delay: 0.2s; }
+    .eq-playing .eq-bar:nth-child(5) { animation-delay: 0.08s; }
+    @keyframes eqBounce {
+      0% { height: 6px; }
+      100% { height: 22px; }
+    }
+
+    /* Shake Animation */
+    @keyframes cardShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-9px); }
+      40% { transform: translateX(9px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .shake-card {
+      animation: cardShake 0.42s ease;
+    }
+
+    /* Sliders */
+    input[type="range"].burgundy-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 243, 220, 0.18);
+      cursor: pointer;
+    }
+    input[type="range"].burgundy-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff1d0, #be123c);
+      box-shadow: 0 0 10px rgba(243, 213, 165, 0.65);
+    }
+
+    /* 3D Flip Cards */
+    .flip-perspective {
+      perspective: 1100px;
+    }
+    .flip-inner {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-card.is-flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Burgundy V-Flap Mood Envelopes */
+    .mood-envelope-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+      text-align: center;
+      cursor: pointer;
+    }
+    .mood-envelope {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 128px;
+      border-radius: 0.9rem;
+      background: linear-gradient(155deg, #690d22 0%, #3d0512 58%, #210209 100%);
+      border: 1px solid rgba(243, 213, 165, 0.28);
+      box-shadow: 0 18px 34px -16px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 243, 220, 0.16);
+      overflow: hidden;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .mood-envelope::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(12, 1, 5, 0.55) 100%);
+      clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+      pointer-events: none;
+    }
+    .mood-envelope-card:hover .mood-envelope,
+    .mood-envelope-card:focus-visible .mood-envelope {
+      transform: translateY(-5px);
+      border-color: rgba(243, 213, 165, 0.65);
+      box-shadow: 0 24px 44px -16px rgba(136, 19, 55, 0.55), 0 0 22px rgba(243, 213, 165, 0.18);
+    }
+    .mood-flap {
+      position: absolute;
+      inset-x: 0;
+      top: 0;
+      height: 64%;
+      background: linear-gradient(180deg, #83112b 0%, #4b0717 82%);
+      clip-path: polygon(0 0, 100% 0, 50% 94%);
+      border-bottom: 1px solid rgba(243, 213, 165, 0.22);
+      transform-origin: top center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .mood-envelope-card:hover .mood-flap,
+    .mood-envelope-card:focus-visible .mood-flap {
+      transform: rotateX(142deg);
+    }
+    .mood-opened-badge {
+      position: absolute;
+      top: 0.65rem;
+      left: 0.65rem;
+      z-index: 4;
+      padding: 0.18rem 0.55rem;
+      border-radius: 9999px;
+      background: rgba(18, 2, 7, 0.88);
+      border: 1px solid rgba(243, 213, 165, 0.48);
+      color: #fde68a;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .mood-seal {
+      position: relative;
+      z-index: 3;
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 28%, #fff3d4 0%, #e5be7b 58%, #ad792e 100%);
+      border: 1.5px solid rgba(255, 244, 214, 0.78);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5b091c;
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    /* Polaroid Frame */
+    .polaroid-frame {
+      background: #fdf5ee;
+      color: #2c050e;
+      border-radius: 18px;
+      padding: 12px 12px 18px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .polaroid-frame:hover {
+      transform: translateY(-6px) rotate(0deg) !important;
+      box-shadow: 0 28px 60px rgba(159, 18, 57, 0.35);
+    }
+
+    /* GPS Pulse */
+    @keyframes gpsPulse {
+      0% { transform: translate(-50%, -50%) scale(0.65); opacity: 0.85; }
+      100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+    }
+    .gps-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(243, 213, 165, 0.78);
+      animation: gpsPulse 2.3s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      pointer-events: none;
+    }
+    .gps-ring.delay {
+      animation-delay: 1.15s;
+    }
+
+    /* Scratch Canvas */
+    .scratch-canvas {
+      touch-action: none;
+      cursor: grab;
+    }
+    .scratch-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Burst Hearts */
+    .love-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 120;
+      font-size: 1.55rem;
+      animation: particleFloat 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes particleFloat {
+      0% { transform: translate(-50%, -50%) scale(0.35); opacity: 1; }
+      100% {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.35) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="selection:bg-rose-700/40 selection:text-amber-100">
+
+  <!-- Subtle Ambient Hearts & Sparkles Canvas (~0.3 opacity) -->
+  <canvas id="ambientCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-30"></canvas>
+
+  <!-- Reading Mode Dimmer -->
+  <div id="readingDim" class="reading-dim" onclick="toggleReadingMode(false)"></div>
+
+  <!-- ==================== 1. PASSWORD LOCK SCREEN ==================== -->
+  <div id="lockScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#120206]/95 backdrop-blur-xl transition-all duration-700">
+    <div id="lockBox" class="burgundy-card w-full max-w-md rounded-[2rem] p-7 sm:p-9 text-center relative overflow-hidden">
+      <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-rose-900/60 to-amber-400/20 border border-amber-200/35 flex items-center justify-center text-amber-200 text-2xl shadow-lg">
+        🔐
+      </div>
+
+      <p class="text-xs tracking-widest text-amber-200/80 font-semibold mb-1">دخول خاص • بُرجندي</p>
+      <h1 class="font-editorial text-4xl font-bold champagne-text mb-2">عالمنا الخاص ❤️</h1>
+      <p class="text-sm text-rose-100/80 mb-5">اكتبي تاريخ بداية حكايتنا يا مريومه عشان نفتح الباب</p>
+
+      <div class="space-y-2.5 mb-4">
+        <input
+          id="passInput"
+          type="text"
+          inputmode="numeric"
+          dir="ltr"
+          autocomplete="off"
+          placeholder="28 / 4 / 2025"
+          class="w-full text-center text-xl font-bold tracking-[0.2em] py-3 px-4 rounded-2xl bg-black/45 border border-amber-200/25 text-amber-100 placeholder:text-rose-200/35 placeholder:tracking-normal focus:outline-none focus:border-amber-300/75 transition"
+        />
+        <p id="passError" class="text-xs font-bold text-rose-300 min-h-[1.25rem] opacity-0 transition-opacity">
+          التاريخ ده مش مظبوط.. جربي تاني يا روح قلبي ❤️
+        </p>
+      </div>
+
+      <!-- Numeric Keypad -->
+      <div class="grid grid-cols-3 gap-2 mb-4" dir="ltr">
+        <button type="button" onclick="appendKey('1')" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white font-bold border border-white/10 transition">1</button>
+        <button type="button" onclick="appendKey('2')" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white font-bold border border-white/10 transition">2</button>
+        <button type="button" onclick="appendKey('3')" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white font-bold border border-white/10 transition">3</button>
+        <button type="button" onclick="appendKey('4')" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white font-bold border border-white/10 transition">4</button>
+        <button type="button" onclick="appendKey('5')" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white font-bold border border-white/10 transition">5</button>
+        <button type="button" onclick="appendKey('6')" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white font-bold border border-white/10 transition">6</button>
+        <button type="button" onclick="appendKey('7')" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white font-bold border border-white/10 transition">7</button>
+        <button type="button" onclick="appendKey('8')" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white font-bold border border-white/10 transition">8</button>
+        <button type="button" onclick="appendKey('9')" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white font-bold border border-white/10 transition">9</button>
+        <button type="button" onclick="clearKey()" class="py-2.5 rounded-xl bg-rose-950/75 hover:bg-rose-900/80 active:scale-95 text-rose-100 text-xs font-bold border border-rose-300/20 transition">مسح</button>
+        <button type="button" onclick="appendKey('0')" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white font-bold border border-white/10 transition">0</button>
+        <button type="button" onclick="backspaceKey()" class="py-2.5 rounded-xl bg-rose-950/75 hover:bg-rose-900/80 active:scale-95 text-rose-100 text-sm font-bold border border-rose-300/20 transition">⌫</button>
+      </div>
+
+      <button
+        type="button"
+        onclick="unlockWorld()"
+        class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#881337] via-[#9f1239] to-[#c48b3f] text-white font-bold text-base shadow-xl shadow-black/60 border border-amber-200/30 hover:brightness-110 active:scale-[0.99] transition"
+      >
+        افتحي عالمنا ✨
+      </button>
+
+      <div class="mt-4">
+        <button type="button" onclick="toggleHintBox()" class="text-xs text-amber-200/85 hover:text-amber-100 transition">
+          محتاجة تلميح؟
+        </button>
+        <div id="hintBox" class="hidden mt-2 text-xs text-amber-100/95 bg-white/5 border border-amber-200/25 rounded-xl px-3.5 py-2">
+          تاريخ بداية حكايتنا ❤️
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY RTL NAVIGATION ==================== -->
+  <nav id="floatingNav" class="hidden sticky top-3 z-30 max-w-5xl mx-auto px-3 pt-2">
+    <div class="rounded-full px-3 py-2 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar shadow-2xl bg-[#22040b]/90 backdrop-blur-xl border border-amber-200/28">
+      <a href="#heroSection" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold text-amber-200 hover:bg-white/10 transition">العداد</a>
+      <a href="#musicSection" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold text-rose-100 hover:bg-white/10 transition">الأغاني</a>
+      <a href="#letterSection" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold text-rose-100 hover:bg-white/10 transition">الجواب</a>
+      <a href="#scratchSection" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold text-rose-100 hover:bg-white/10 transition">المفاجآت</a>
+      <a href="#traitsSection" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold text-rose-100 hover:bg-white/10 transition">حاجات بحبها</a>
+      <a href="#moodsSection" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold text-rose-100 hover:bg-white/10 transition">الظروف</a>
+      <a href="#promisesSection" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold text-rose-100 hover:bg-white/10 transition">وعودنا</a>
+      <a href="#gpsSection" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold text-rose-100 hover:bg-white/10 transition">مكانك</a>
+      <a href="#albumSection" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold text-rose-100 hover:bg-white/10 transition">الصور</a>
+      <a href="#videosSection" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold text-rose-100 hover:bg-white/10 transition">الفيديوهات</a>
+      <a href="#reasonsSection" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold text-rose-100 hover:bg-white/10 transition">ليه بحبك</a>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN APPLICATION ==================== -->
+  <main id="appShell" class="hidden relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-16 space-y-14 sm:space-y-20">
+
+    <!-- 1. HERO & LIVE RELATIONSHIP COUNTER -->
+    <section id="heroSection" class="space-y-8">
+      <div class="text-center space-y-4 pt-2">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-200/10 border border-amber-200/30 text-amber-200 text-xs font-bold">
+          <span>❤️</span>
+          <span>كل سنة وإحنا مع بعض يا روح قلبي</span>
+        </div>
+
+        <h1 class="font-editorial text-4xl sm:text-6xl font-bold champagne-text leading-[1.25]">
+          مريومه حبيبت قلبي ونور عيني وكل حاجه ليا ❤️
+        </h1>
+      </div>
+
+      <div class="burgundy-card rounded-[2rem] p-6 sm:p-9 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-200/15 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-300 animate-pulse"></span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-amber-100">
+              بقالنا سوا من يوم <span class="text-amber-300" dir="ltr">28 / 4 / 2025</span>
+            </h2>
+          </div>
+          <span id="anniversaryPill" class="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full bg-rose-900/50 border border-amber-200/30 text-amber-100">
+            جاري الحساب...
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+          <div class="rounded-2xl bg-black/40 border border-amber-200/15 p-4 text-center">
+            <div id="tYears" class="text-3xl sm:text-4xl font-black champagne-text">0</div>
+            <div class="text-xs text-rose-200/75 mt-1 font-semibold">سنة</div>
+          </div>
+          <div class="rounded-2xl bg-black/40 border border-amber-200/15 p-4 text-center">
+            <div id="tMonths" class="text-3xl sm:text-4xl font-black champagne-text">0</div>
+            <div class="text-xs text-rose-200/75 mt-1 font-semibold">شهر</div>
+          </div>
+          <div class="rounded-2xl bg-black/40 border border-amber-200/15 p-4 text-center">
+            <div id="tDays" class="text-3xl sm:text-4xl font-black text-white">0</div>
+            <div class="text-xs text-rose-200/75 mt-1 font-semibold">يوم</div>
+          </div>
+          <div class="rounded-2xl bg-black/40 border border-amber-200/15 p-4 text-center">
+            <div id="tHours" class="text-3xl sm:text-4xl font-black text-white">0</div>
+            <div class="text-xs text-rose-200/75 mt-1 font-semibold">ساعة</div>
+          </div>
+          <div class="rounded-2xl bg-black/40 border border-amber-200/15 p-4 text-center">
+            <div id="tMinutes" class="text-3xl sm:text-4xl font-black text-white">0</div>
+            <div class="text-xs text-rose-200/75 mt-1 font-semibold">دقيقة</div>
+          </div>
+          <div class="rounded-2xl bg-black/40 border border-amber-300/35 p-4 text-center">
+            <div id="tSeconds" class="text-3xl sm:text-4xl font-black text-amber-200">0</div>
+            <div class="text-xs text-rose-200/75 mt-1 font-semibold">ثانية</div>
+          </div>
+        </div>
+
+        <!-- Secondary Countdown: Concise Inline Two-Year Milestone (28/4/2027) -->
+        <p id="twoYearCountdownText" class="text-center sm:text-right text-sm sm:text-base font-bold text-amber-200/95 bg-black/35 border border-amber-200/20 rounded-2xl px-4 py-3">
+          جاري حساب الوقت الباقي عشان نكمل سنتين...
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. THREE STANDALONE INDEPENDENT MUSIC CARDS -->
+    <section id="musicSection" class="burgundy-card rounded-[2rem] p-6 sm:p-9 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold text-amber-300/90">كل أغنية في خانة لوحدها</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-white">أغانينا المفضلة 🎵</h2>
+        </div>
+        <p class="text-xs text-rose-200/75">شغلي أي أغنية والباقي يقف تلقائيًا</p>
+      </div>
+      <div id="musicCardsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 3. INTERACTIVE WAX-SEALED LOVE LETTER -->
+    <section id="letterSection" class="burgundy-card rounded-[2rem] p-6 sm:p-10 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold text-amber-300/90">من قلبي ليكي</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold champagne-text">جواب لمريومه 💌</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="copyLetterText()"
+            class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-amber-200/25 text-xs font-bold text-amber-100 transition"
+          >
+            نسخ الجواب
+          </button>
+          <button
+            type="button"
+            onclick="toggleReadingMode()"
+            class="px-4 py-2 rounded-full bg-rose-900/50 hover:bg-rose-800/60 border border-amber-200/35 text-xs font-bold text-amber-100 transition"
+          >
+            وضع القراءة
+          </button>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="toggleEnvelope()"
+        class="w-full max-w-md mx-auto rounded-2xl bg-gradient-to-br from-[#6b0c22] via-[#4a0616] to-[#26020b] border border-amber-300/40 p-5 shadow-xl hover:scale-[1.01] active:scale-[0.99] transition flex flex-col items-center gap-2.5"
+      >
+        <span class="w-14 h-14 rounded-full bg-gradient-to-tr from-[#7f1d1d] to-[#d49b4b] flex items-center justify-center text-white text-2xl shadow-lg border border-amber-200/60">
+          💌
+        </span>
+        <span id="envelopeBtnText" class="text-amber-100 font-bold text-sm sm:text-base">اضغطي هنا عشان تفتحي الجواب ❤️</span>
+      </button>
+
+      <div id="letterDrawer" class="letter-drawer">
+        <div>
+          <div id="exactLetterCopy" class="mt-4 rounded-3xl bg-[#fff8f2] text-[#2c050e] p-6 sm:p-10 border-2 border-amber-300/65 shadow-2xl space-y-5 font-editorial text-xl sm:text-2xl leading-[2.05] text-right">
+            <p>
+              مريومه حبيبت قلبي ونور عيني وكل حاجة ليا، كل سنة وأنتي معايا يا روح قلبي، وربنا ما يحرمنيش منك ونفضل دايماً سوا. النهاردة دخلنا سنة جديدة سوا، وعقبال العمر كله سوا، وتفضلي جنبي ونفضل جنب بعض، وربنا ما يحرمناش من بعض ويديمك في حياتي يا ست البنات.
+            </p>
+            <p>
+              عايز أقولك إنك من ساعة ما دخلتي حياتي عوضتيني عن حاجات كتير، ومهما أقول مش هوصف غلاوتك أبدًا والله. ربنا يخليكي ليا يا نور عيني ولا من جمالك وحلاوتك، وأنتي عارفة غلاوتك عندي قد إيه يا مريومه يا أحلى أم رحاب في الدنيا، يا عسل ويا جميلة ويا دلوعتي يا قمر.
+            </p>
+            <p>
+              ربنا يخليكي ليا بجد، وإن شاء الله نتجمع في بيتنا قريب وما نبعدش عن بعض أبدًا. ويا رب يكون الشغل اللي عاملهولك ده عجبك؛ أنا والله نفسي أجيب الدنيا كلها تحت رجلك يا حتة مني يا ست البنات كلها يا مرامز.
+            </p>
+            <p>
+              النهاردة رأس السنة ودخلت السنة الجديدة معايا يا ست البنات، بجد أنتي فارقة أوي في حياتي وضفتي فيها حاجات كتير كانت نقصاني، وعرفتيني يعني إيه حب واهتمام. أنا بحبك أوي والله العظيم، ربنا يخليكي ليا وما يحرمنيش منك.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. THREE SCRATCH-OFF SURPRISE CARDS -->
+    <section id="scratchSection" class="burgundy-card rounded-[2rem] p-6 sm:p-9 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold text-amber-300/90">خربشي واكتشفي</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-white">كروت المفاجآت 🎟️</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onclick="shuffleSurprises()"
+            class="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#881337] to-[#c48b3f] text-white font-bold text-xs sm:text-sm border border-amber-200/30 shadow-lg hover:brightness-110 active:scale-95 transition"
+          >
+            دوسي وشوفي مفاجأتك ✨
+          </button>
+          <button
+            type="button"
+            onclick="resetScratchCards()"
+            class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-amber-200/25 text-amber-100 font-bold text-xs sm:text-sm transition"
+          >
+            إعادة تغطية
+          </button>
+        </div>
+      </div>
+      <div id="scratchGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 5. SIX 3x2 FLIP CARDS ("حاجات بحبها فيكي") -->
+    <section id="traitsSection" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold text-amber-300/90">دوسي على الكرت وشوفي ضهره</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold champagne-text">حاجات بحبها فيكي 💖</h2>
+        </div>
+        <p class="text-xs text-rose-200/75">كل ضغطة بتقلب الكرت أو تبدل السبب الأحلى</p>
+      </div>
+      <div id="traitsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 6. SIX BURGUNDY V-FLAP MOOD ENVELOPES -->
+    <section id="moodsSection" class="burgundy-card rounded-[2rem] p-6 sm:p-9 space-y-6">
+      <div class="text-center sm:text-right space-y-1">
+        <span class="text-xs font-bold text-amber-300/90">رسائل لكل لحظة</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-white">افتحي الظرف اللي يناسب مودك دلوقتي ✉️</h2>
+      </div>
+      <div id="moodsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 sm:gap-6"></div>
+    </section>
+
+    <!-- 6B. OUR PROMISES ("وعودنا لبعض") -->
+    <section id="promisesSection" class="burgundy-card rounded-[2rem] p-6 sm:p-9 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold text-amber-300/90">عهد بينا للأبد</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold champagne-text">وعودنا لبعض 💍</h2>
+        </div>
+        <p class="text-xs text-rose-200/75">وعودي ليكي.. ووعدك اللي هيفضل محفوظ هنا</p>
+      </div>
+
+      <!-- 3 Devotional Promises from Him -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="rounded-3xl bg-black/40 border border-amber-200/25 p-6 space-y-3 shadow-xl">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-rose-950/80 border border-amber-200/25 text-amber-200">وعد 01</span>
+            <span class="text-xl">🛡️</span>
+          </div>
+          <h3 class="font-editorial text-2xl font-bold text-white">سندك في كل وقت</h3>
+          <p class="font-editorial text-lg text-rose-100/90 leading-relaxed">
+            أوعدك أفضل ضهرك الثابت في الأيام الصعبة قبل الحلوة، وأكون أول من يقف جنبك ويسمعك من غير ما يمل.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-black/40 border border-amber-200/25 p-6 space-y-3 shadow-xl">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-rose-950/80 border border-amber-200/25 text-amber-200">وعد 02</span>
+            <span class="text-xl">🤍</span>
+          </div>
+          <h3 class="font-editorial text-2xl font-bold text-white">وفاء لا يتغير</h3>
+          <p class="font-editorial text-lg text-rose-100/90 leading-relaxed">
+            أوعدك إن غلاوتك في قلبي تفضل مصونة وثابتة مهما بعدت المسافات أو اتغيرت الظروف حوالينا.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-black/40 border border-amber-200/25 p-6 space-y-3 shadow-xl">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-rose-950/80 border border-amber-200/25 text-amber-200">وعد 03</span>
+            <span class="text-xl">✨</span>
+          </div>
+          <h3 class="font-editorial text-2xl font-bold text-white">أمان ضد الشك</h3>
+          <p class="font-editorial text-lg text-rose-100/90 leading-relaxed">
+            أوعدك ما أسيبش أي شك أو زعل يكبر بيننا، وأطمنك دايماً بكلامي وأفعالي لحد ما قلبك يرتاح.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive "وعد مريومه" Box -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch pt-2">
+        <div class="lg:col-span-7 rounded-3xl bg-black/45 border border-amber-200/25 p-5 sm:p-6 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-editorial text-2xl font-bold text-amber-100">وعد مريومه ✍️</h3>
+            <span id="herPromiseBadge" class="text-[11px] font-bold px-3 py-1 rounded-full bg-white/10 border border-amber-200/25 text-amber-200">
+              في انتظار وعدك
+            </span>
+          </div>
+          <textarea
+            id="herPromiseInput"
+            rows="3"
+            placeholder="اكتبي هنا الوعد اللي حابة تسيبيهولي يا مريومه..."
+            class="w-full rounded-2xl bg-black/50 border border-amber-200/25 p-3.5 text-sm sm:text-base text-amber-50 placeholder:text-rose-200/40 focus:outline-none focus:border-amber-300/70 resize-none"
+          ></textarea>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onclick="saveHerPromise()"
+              class="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#881337] to-[#c48b3f] text-white font-bold text-xs sm:text-sm border border-amber-200/30 shadow-lg hover:brightness-110 active:scale-95 transition"
+            >
+              حفظ وعدي ❤️
+            </button>
+            <button
+              type="button"
+              onclick="focusHerPromise()"
+              class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-amber-200/25 text-amber-100 font-bold text-xs sm:text-sm transition"
+            >
+              تعديل
+            </button>
+            <button
+              type="button"
+              onclick="clearHerPromise()"
+              class="px-4 py-2.5 rounded-full bg-rose-950/60 hover:bg-rose-900/70 border border-rose-300/25 text-rose-100 font-bold text-xs sm:text-sm transition"
+            >
+              مسح
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-3xl bg-gradient-to-br from-[#590a1d]/90 to-[#22030b]/95 border border-amber-300/40 p-5 sm:p-6 flex flex-col justify-between gap-3 shadow-xl">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-amber-300">معاينة وعد مريومه</span>
+            <span class="text-base">💌</span>
+          </div>
+          <p id="herPromisePreview" class="font-editorial text-xl sm:text-2xl text-amber-50 leading-relaxed text-center my-auto">
+            لسه مفيش وعد متسجل.. اكتبي وعدك في الخانة اللي جنبك واحفظيه.
+          </p>
+          <p class="text-[11px] text-rose-200/70 text-center">محفوظ تلقائيًا على جهازك</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GPS RADAR MAP ("مكانك الحقيقي 📍") -->
+    <section id="gpsSection" class="burgundy-card rounded-[2rem] p-6 sm:p-9 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold text-amber-300/90">تتبع نبض القلب</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-white">مكانك الحقيقي 📍</h2>
+        </div>
+        <span class="inline-flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full bg-rose-950/70 border border-amber-200/30 text-amber-100">
+          <span class="w-2 h-2 rounded-full bg-amber-300 animate-ping"></span>
+          <span>0.0 كم — جوه قلبي علطول</span>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 relative h-64 sm:h-72 rounded-3xl overflow-hidden border border-amber-200/25 bg-[#160208] shadow-2xl">
+          <canvas id="gpsRadarCanvas" class="w-full h-full block"></canvas>
+          <div class="absolute inset-0 pointer-events-none flex items-center justify-center">
+            <div class="relative">
+              <span class="gps-ring"></span>
+              <span class="gps-ring delay"></span>
+              <div class="w-11 h-11 rounded-full bg-gradient-to-br from-[#9f1239] to-[#d49b4b] border-2 border-amber-100 shadow-lg flex items-center justify-center text-white text-lg">
+                📍
+              </div>
+            </div>
+          </div>
+          <div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/65 border border-amber-200/25 text-[11px] font-mono text-amber-200" dir="ltr">
+            LAT 28.0425° N · LNG 0.0000° E
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4 text-center lg:text-right">
+          <div class="rounded-2xl bg-black/40 border border-amber-200/20 p-5 space-y-1.5">
+            <p class="text-xs font-bold text-amber-300/90">الإحداثيات المؤكدة</p>
+            <p class="font-mono text-sm sm:text-base text-amber-100" dir="ltr">HEART-CORE // 28-04-2025</p>
+            <p class="text-xs text-rose-200/80">المسافة الحالية: <strong class="text-amber-200">0.0 كم — جوه قلبي علطول</strong></p>
+          </div>
+
+          <button
+            type="button"
+            onclick="locateHeartPin()"
+            class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#881337] to-[#c48b3f] text-white font-bold text-sm border border-amber-200/30 shadow-lg hover:brightness-110 active:scale-95 transition"
+          >
+            تحديد موقعي 📍
+          </button>
+
+          <div id="gpsRevealBox" class="hidden rounded-2xl bg-gradient-to-br from-[#590a1d]/90 to-black/85 border border-amber-300/55 p-4">
+            <p class="font-editorial text-xl sm:text-2xl text-amber-100 leading-relaxed">
+              مكانك الحقيقي في قلبي يا مريومه ❤️
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CLEAN 6-PHOTO POLAROID GALLERY -->
+    <section id="albumSection" class="space-y-6">
+      <h2 class="font-editorial text-3xl sm:text-4xl font-bold champagne-text text-center sm:text-right">ألبوم صورنا</h2>
+      <div id="albumGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- 9. 4-VIDEO MEMORIES SECTION -->
+    <section id="videosSection" class="space-y-6">
+      <h2 class="font-editorial text-3xl sm:text-4xl font-bold champagne-text text-center sm:text-right">فيديوهاتنا مع بعض</h2>
+      <div id="videosGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- 10. REASONS GENERATOR + TIMELINE -->
+    <section id="reasonsSection" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="burgundy-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between gap-5">
+        <div class="space-y-2 text-center lg:text-right">
+          <span class="text-xs font-bold text-amber-300/90">أسباب لا تنتهي</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-white">ليه بحبك؟ ❤️</h2>
+        </div>
+
+        <div class="min-h-[120px] rounded-2xl bg-black/40 border border-amber-200/20 p-5 flex items-center justify-center text-center">
+          <p id="reasonDisplay" class="font-editorial text-2xl text-amber-100 leading-relaxed">
+            عشان وجودك في حياتي هو أحلى صدفة وأكبر نعمة ✨
+          </p>
+        </div>
+
+        <div class="space-y-2.5">
+          <button
+            type="button"
+            onclick="cycleReason()"
+            class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#881337] to-[#c48b3f] text-white font-bold text-sm border border-amber-200/30 shadow-lg hover:brightness-110 active:scale-95 transition"
+          >
+            قولي سبب تاني ✨
+          </button>
+
+          <div class="flex items-center gap-2">
+            <input
+              id="customReasonInput"
+              type="text"
+              placeholder="اكتبي أو أضف سبب جديد..."
+              class="flex-1 py-2.5 px-3.5 rounded-xl bg-black/45 border border-amber-200/25 text-sm text-amber-100 placeholder:text-rose-200/40 focus:outline-none focus:border-amber-300/60"
+            />
+            <button
+              type="button"
+              onclick="addCustomReason()"
+              class="py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-amber-200/25 text-xs font-bold text-amber-100 transition"
+            >
+              حفظ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="burgundy-card rounded-[2rem] p-6 sm:p-8 space-y-5">
+        <div>
+          <span class="text-xs font-bold text-amber-300/90">خط الزمن</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-white">رحلتنا مع بعض</h2>
+        </div>
+
+        <div class="relative pr-6 space-y-5 before:content-[''] before:absolute before:right-[7px] before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-amber-300 before:via-[#9f1239] before:to-[#3b0512]">
+          <div class="relative">
+            <span class="absolute -right-[25px] top-1.5 w-3.5 h-3.5 rounded-full bg-amber-300 shadow-[0_0_12px_rgba(243,213,165,0.9)]"></span>
+            <p class="text-xs font-bold text-amber-300" dir="ltr">28 / 4 / 2025</p>
+            <h3 class="text-base font-bold text-white">بداية أجمل حكاية ❤️</h3>
+            <p class="text-xs text-rose-100/75 mt-0.5">اليوم اللي نورتي فيه حياتي وبدأنا طريقنا سوا.</p>
+          </div>
+          <div class="relative">
+            <span class="absolute -right-[25px] top-1.5 w-3.5 h-3.5 rounded-full bg-rose-400 shadow-[0_0_12px_rgba(251,113,133,0.85)]"></span>
+            <p class="text-xs font-bold text-rose-300">كل يوم بعده</p>
+            <h3 class="text-base font-bold text-white">ضحك وذكريات مبتخلصش ✨</h3>
+            <p class="text-xs text-rose-100/75 mt-0.5">عوضتيني عن حاجات كتير وبقيتي أقرب حد لقلبي.</p>
+          </div>
+          <div class="relative">
+            <span class="absolute -right-[25px] top-1.5 w-3.5 h-3.5 rounded-full bg-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.85)]"></span>
+            <p class="text-xs font-bold text-amber-200">ولحد العمر كله</p>
+            <h3 class="text-base font-bold text-white">دايماً جنب بعض 🏡</h3>
+            <p class="text-xs text-rose-100/75 mt-0.5">ربنا يديمك في حياتي يا ست البنات وميحرمناش من بعض.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FLOATING HEARTS BUTTON & FOOTER -->
+    <section class="text-center space-y-8">
+      <button
+        type="button"
+        onclick="showerHearts(28); showToast('وصل قلبي ليكي يا مريومه ❤️')"
+        class="px-9 py-4 rounded-full bg-gradient-to-r from-[#881337] via-[#9f1239] to-[#c48b3f] text-white font-extrabold text-base border border-amber-200/35 shadow-2xl shadow-black/75 hover:scale-105 active:scale-95 transition"
+      >
+        ابعتلي قلب يا مريومه ❤️
+      </button>
+
+      <footer class="pt-8 border-t border-amber-200/15">
+        <p class="font-editorial text-2xl champagne-text">إلى الأبد مع مريومه ❤️ — 28/4/2025</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightboxModal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/92 backdrop-blur-md p-4">
+    <button type="button" onclick="closeLightbox()" class="absolute top-5 left-5 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold">✕</button>
+    <button type="button" onclick="event.stopPropagation(); stepLightbox(-1)" class="absolute right-4 sm:right-8 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold text-xl">›</button>
+    <button type="button" onclick="event.stopPropagation(); stepLightbox(1)" class="absolute left-4 sm:left-8 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold text-xl">‹</button>
+    <div class="max-w-3xl w-full text-center space-y-3" onclick="event.stopPropagation()">
+      <img id="lightboxImage" src="" alt="" class="max-h-[76vh] mx-auto rounded-2xl object-contain border border-amber-200/30 shadow-2xl" />
+      <p id="lightboxTitle" class="text-amber-100 font-bold text-base"></p>
+    </div>
+  </div>
+
+  <!-- MOOD ENVELOPE MODAL -->
+  <div id="moodModal" onclick="closeMoodModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="burgundy-card max-w-lg w-full rounded-[2rem] p-6 sm:p-8 space-y-5 relative" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeMoodModal()" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-amber-100 font-bold">✕</button>
+      <div class="flex items-center gap-3">
+        <div id="moodModalIcon" class="w-12 h-12 rounded-2xl bg-rose-950/70 border border-amber-200/35 flex items-center justify-center text-2xl">💌</div>
+        <div>
+          <span class="text-xs font-bold text-amber-300/90">ظرف المود</span>
+          <h3 id="moodModalTitle" class="font-editorial text-2xl sm:text-3xl font-bold text-white"></h3>
+        </div>
+      </div>
+      <div class="rounded-2xl bg-[#fff8f2] text-[#2c050e] p-6 border border-amber-300/65 shadow-xl">
+        <p id="moodModalMessage" class="font-editorial text-xl sm:text-2xl leading-[1.95] text-right"></p>
+      </div>
+      <button
+        type="button"
+        onclick="closeMoodModal()"
+        class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#881337] to-[#c48b3f] text-white font-bold text-sm border border-amber-200/30 hover:brightness-110 transition"
+      >
+        قفلي الظرف ❤️
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastBar" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[130] px-5 py-2.5 rounded-full bg-[#2b050d]/95 border border-amber-200/40 text-amber-100 text-sm font-bold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <script>
+    // ==================== AMBIENT CANVAS (~0.3 opacity) ====================
+    const ambCanvas = document.getElementById('ambientCanvas');
+    const ambCtx = ambCanvas ? ambCanvas.getContext('2d') : null;
+    let ambItems = [];
+
+    function resizeAmbient() {
+      try {
+        if (!ambCanvas) return;
+        ambCanvas.width = window.innerWidth;
+        ambCanvas.height = window.innerHeight;
+      } catch {}
+    }
+    window.addEventListener('resize', resizeAmbient);
+    resizeAmbient();
+
+    function seedAmbient() {
+      try {
+        if (!ambCanvas) return;
+        const count = Math.min(34, Math.floor(window.innerWidth / 34));
+        ambItems = Array.from({ length: count }, () => ({
+          x: Math.random() * ambCanvas.width,
+          y: Math.random() * ambCanvas.height,
+          size: Math.random() * 5 + 3,
+          vy: Math.random() * 0.35 + 0.12,
+          a: Math.random() * 0.45 + 0.15,
+          heart: Math.random() > 0.45,
+          gold: Math.random() > 0.5
+        }));
+      } catch {}
+    }
+    seedAmbient();
+
+    function drawHeartShape(x, y, s) {
+      if (!ambCtx) return;
+      ambCtx.beginPath();
+      ambCtx.moveTo(x, y + s * 0.3);
+      ambCtx.bezierCurveTo(x, y, x - s, y, x - s, y + s * 0.5);
+      ambCtx.bezierCurveTo(x - s, y + s, x, y + s * 1.4, x, y + s * 1.7);
+      ambCtx.bezierCurveTo(x, y + s * 1.4, x + s, y + s, x + s, y + s * 0.5);
+      ambCtx.bezierCurveTo(x + s, y, x, y, x, y + s * 0.3);
+      ambCtx.fill();
+    }
+
+    function drawAmbient() {
+      try {
+        if (ambCanvas && ambCtx) {
+          ambCtx.clearRect(0, 0, ambCanvas.width, ambCanvas.height);
+          for (const p of ambItems) {
+            p.y -= p.vy;
+            if (p.y < -20) {
+              p.y = ambCanvas.height + 20;
+              p.x = Math.random() * ambCanvas.width;
+            }
+            ambCtx.save();
+            ambCtx.globalAlpha = p.a;
+            ambCtx.fillStyle = p.gold ? '#f3d5a5' : '#be123c';
+            if (p.heart) drawHeartShape(p.x, p.y, p.size);
+            else {
+              ambCtx.beginPath();
+              ambCtx.arc(p.x, p.y, p.size * 0.35, 0, Math.PI * 2);
+              ambCtx.fill();
+            }
+            ambCtx.restore();
+          }
+        }
+      } catch {}
+      requestAnimationFrame(drawAmbient);
+    }
+    drawAmbient();
+
+    // ==================== 1. PASSWORD LOCK SCREEN ====================
+    const VALID_PASSWORDS = new Set([
+      '28042025',
+      '28/4/2025',
+      '28/04/2025',
+      '28-4-2025',
+      '28-04-2025',
+      '2842025'
+    ]);
+
+    const passInput = document.getElementById('passInput');
+    if (passInput) {
+      passInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') unlockWorld();
+      });
+    }
+
+    function normalizePass(raw) {
+      return String(raw || '')
+        .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+        .replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+        .replace(/\s+/g, '')
+        .trim();
+    }
+
+    function appendKey(d) {
+      if (!passInput) return;
+      passInput.value += d;
+      document.getElementById('passError')?.classList.add('opacity-0');
+    }
+
+    function backspaceKey() {
+      if (!passInput) return;
+      passInput.value = passInput.value.slice(0, -1);
+      document.getElementById('passError')?.classList.add('opacity-0');
+    }
+
+    function clearKey() {
+      if (!passInput) return;
+      passInput.value = '';
+      document.getElementById('passError')?.classList.add('opacity-0');
+    }
+
+    function toggleHintBox() {
+      document.getElementById('hintBox')?.classList.toggle('hidden');
+    }
+
+    function unlockWorld() {
+      try {
+        const cleaned = normalizePass(passInput?.value);
+        if (VALID_PASSWORDS.has(cleaned)) {
+          showerHearts(28);
+          const lock = document.getElementById('lockScreen');
+          if (lock) {
+            lock.style.opacity = '0';
+            lock.style.transform = 'scale(1.04)';
+            setTimeout(() => {
+              lock.style.display = 'none';
+              document.getElementById('floatingNav')?.classList.remove('hidden');
+              document.getElementById('appShell')?.classList.remove('hidden');
+              resizeRadar();
+              renderScratchCards();
+            }, 420);
+          }
+        } else {
+          const box = document.getElementById('lockBox');
+          const err = document.getElementById('passError');
+          if (box) {
+            box.classList.remove('shake-card');
+            void box.offsetWidth;
+            box.classList.add('shake-card');
+          }
+          err?.classList.remove('opacity-0');
+        }
+      } catch {
+        document.getElementById('lockScreen')?.style.setProperty('display', 'none');
+        document.getElementById('floatingNav')?.classList.remove('hidden');
+        document.getElementById('appShell')?.classList.remove('hidden');
+      }
+    }
+
+    // ==================== 2. LIVE RELATIONSHIP & TWO-YEAR MILESTONE COUNTERS ====================
+    const START_DATE = new Date('2025-04-28T00:00:00');
+    const TWO_YEAR_MILESTONE = new Date('2027-04-28T00:00:00');
+
+    function updateCounter() {
+      try {
+        const now = new Date();
+        const pill = document.getElementById('anniversaryPill');
+        if (now < START_DATE) {
+          if (pill) pill.textContent = 'قريبًا ❤️';
+          return;
+        }
+
+        let years = now.getFullYear() - START_DATE.getFullYear();
+        let months = now.getMonth() - START_DATE.getMonth();
+        let days = now.getDate() - START_DATE.getDate();
+
+        if (days < 0) {
+          months -= 1;
+          const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+          days += prevMonthDays;
+        }
+        if (months < 0) {
+          years -= 1;
+          months += 12;
+        }
+
+        const totalDays = Math.floor((now - START_DATE) / 86400000);
+        const setText = (id, v) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = String(v);
+        };
+        setText('tYears', Math.max(0, years));
+        setText('tMonths', Math.max(0, months));
+        setText('tDays', Math.max(0, days));
+        setText('tHours', now.getHours());
+        setText('tMinutes', now.getMinutes());
+        setText('tSeconds', now.getSeconds());
+        if (pill) pill.textContent = `${totalDays} يوم حب ✨`;
+
+        // Concise live inline sentence for the two-year milestone (28/4/2027)
+        const milestoneEl = document.getElementById('twoYearCountdownText');
+        const diffMs = TWO_YEAR_MILESTONE - now;
+        if (milestoneEl) {
+          if (diffMs <= 0) {
+            milestoneEl.textContent = 'كملنا سنتين سوا ❤️';
+          } else {
+            const totalSec = Math.floor(diffMs / 1000);
+            const mDays = Math.floor(totalSec / 86400);
+            const mHours = Math.floor((totalSec % 86400) / 3600);
+            const mMinutes = Math.floor((totalSec % 3600) / 60);
+            milestoneEl.textContent = `فاضل ${mDays} يوم و${mHours} ساعة و${mMinutes} دقيقة عشان نكمل سنتين`;
+          }
+        }
+      } catch {}
+    }
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    // ==================== 3. THREE STANDALONE MUSIC CARDS ====================
+    const TRACKS = [
+      { file: 'song1.mp3', title: 'ده اللي راهن يوم عليا', tag: 'أغنية 01' },
+      { file: 'song2.mp3', title: 'أغنيتنا التانية ❤️', tag: 'أغنية 02' },
+      { file: 'song3.mp3', title: 'لحن قلبنا ✨', tag: 'أغنية 03' }
+    ];
+
+    function fmtClock(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    function pauseOtherSongs(activeIdx) {
+      TRACKS.forEach((_, i) => {
+        if (i === activeIdx) return;
+        const audio = document.getElementById(`songAudio-${i}`);
+        if (audio && !audio.paused) audio.pause();
+        syncSongCardUI(i, false);
+      });
+    }
+
+    function syncSongCardUI(idx, playing) {
+      document.getElementById(`vinylArt-${idx}`)?.classList.toggle('playing', playing);
+      document.getElementById(`eqBars-${idx}`)?.classList.toggle('eq-playing', playing);
+      const label = document.getElementById(`musicToggleLabel-${idx}`);
+      if (label) label.textContent = playing ? 'إيقاف' : 'تشغيل';
+    }
+
+    function toggleSongCard(idx) {
+      const audio = document.getElementById(`songAudio-${idx}`);
+      if (!audio) return;
+      if (audio.paused) {
+        pauseOtherSongs(idx);
+        audio.play()
+          .then(() => syncSongCardUI(idx, true))
+          .catch(() => {
+            syncSongCardUI(idx, false);
+            showToast(`حطي ${TRACKS[idx].file} أو اختاري MP3 للتجربة 🎵`);
+          });
+      } else {
+        audio.pause();
+        syncSongCardUI(idx, false);
+      }
+    }
+
+    function loadLocalSongCard(event, idx) {
+      const file = event.target.files?.[0];
+      const audio = document.getElementById(`songAudio-${idx}`);
+      const titleEl = document.getElementById(`songTitle-${idx}`);
+      if (!file || !audio) return;
+      audio.src = URL.createObjectURL(file);
+      audio.load();
+      if (titleEl) titleEl.textContent = file.name.replace(/\.[^.]+$/, '');
+      pauseOtherSongs(idx);
+      audio.play()
+        .then(() => syncSongCardUI(idx, true))
+        .catch(() => syncSongCardUI(idx, false));
+      showToast(`تم تحميل ${file.name} 🎶`);
+    }
+
+    function renderMusicCards() {
+      const grid = document.getElementById('musicCardsGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      TRACKS.forEach((track, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-3xl bg-black/40 border border-amber-200/20 p-5 flex flex-col justify-between gap-4 shadow-xl';
+        card.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-950/75 border border-amber-200/25 text-amber-200">${track.tag}</span>
+              <span class="text-[11px] font-mono text-rose-200/65" dir="ltr">${track.file}</span>
+            </div>
+
+            <div class="flex items-center gap-3.5">
+              <div id="vinylArt-${idx}" class="vinyl-spin w-16 h-16 shrink-0 rounded-full bg-gradient-to-tr from-[#140206] via-[#5c0b1e] to-[#1a0309] border-2 border-amber-200/45 shadow-lg flex items-center justify-center">
+                <div class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center">
+                  <div class="w-4 h-4 rounded-full bg-gradient-to-br from-[#9f1239] to-[#e5be7b]"></div>
+                </div>
+              </div>
+
+              <div class="min-w-0 flex-1">
+                <h3 id="songTitle-${idx}" class="font-editorial text-2xl font-bold text-white truncate">${track.title}</h3>
+                <div id="eqBars-${idx}" class="mt-1.5 inline-flex items-end gap-1 h-5 px-2.5 py-0.5 rounded-full bg-black/50 border border-amber-200/15">
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                </div>
+              </div>
+            </div>
+
+            <audio id="songAudio-${idx}" src="${track.file}" preload="metadata"></audio>
+
+            <div class="space-y-1">
+              <input id="seekSlider-${idx}" type="range" min="0" max="100" value="0" class="burgundy-slider w-full" />
+              <div class="flex justify-between text-[11px] text-rose-200/75 font-mono" dir="ltr">
+                <span id="currentClock-${idx}">0:00</span>
+                <span id="durationClock-${idx}">0:00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <button
+              type="button"
+              onclick="toggleSongCard(${idx})"
+              class="flex-1 py-2.5 px-4 rounded-full bg-gradient-to-r from-[#881337] to-[#c48b3f] text-white font-bold text-xs sm:text-sm border border-amber-200/25 shadow-lg hover:brightness-110 active:scale-95 transition"
+            >
+              ▶ <span id="musicToggleLabel-${idx}">تشغيل</span>
+            </button>
+
+            <label class="cursor-pointer py-2.5 px-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-rose-100 transition">
+              MP3
+              <input type="file" accept="audio/*" class="hidden" onchange="loadLocalSongCard(event, ${idx})" />
+            </label>
+          </div>
+        `;
+        grid.appendChild(card);
+
+        const audio = document.getElementById(`songAudio-${idx}`);
+        const slider = document.getElementById(`seekSlider-${idx}`);
+        const curEl = document.getElementById(`currentClock-${idx}`);
+        const durEl = document.getElementById(`durationClock-${idx}`);
+
+        if (audio) {
+          audio.addEventListener('loadedmetadata', () => {
+            if (durEl) durEl.textContent = fmtClock(audio.duration);
+          });
+          audio.addEventListener('play', () => {
+            pauseOtherSongs(idx);
+            syncSongCardUI(idx, true);
+          });
+          audio.addEventListener('pause', () => syncSongCardUI(idx, false));
+          audio.addEventListener('timeupdate', () => {
+            if (!audio.duration) return;
+            if (slider) slider.value = String((audio.currentTime / audio.duration) * 100);
+            if (curEl) curEl.textContent = fmtClock(audio.currentTime);
+            if (durEl) durEl.textContent = fmtClock(audio.duration);
+          });
+          audio.addEventListener('ended', () => syncSongCardUI(idx, false));
+        }
+        if (slider && audio) {
+          slider.addEventListener('input', () => {
+            if (!audio.duration) return;
+            audio.currentTime = (Number(slider.value) / 100) * audio.duration;
+          });
+        }
+      });
+    }
+    renderMusicCards();
+
+    // ==================== 4. LOVE LETTER ====================
+    function toggleEnvelope() {
+      const drawer = document.getElementById('letterDrawer');
+      const label = document.getElementById('envelopeBtnText');
+      if (!drawer) return;
+      const open = drawer.classList.toggle('open');
+      if (label) label.textContent = open ? 'اقفلي الجواب 💌' : 'اضغطي هنا عشان تفتحي الجواب ❤️';
+      if (open) showerHearts(16);
+    }
+
+    function copyLetterText() {
+      const copyEl = document.getElementById('exactLetterCopy');
+      if (!copyEl) return;
+      const text = copyEl.innerText.trim();
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ الجواب ❤️');
+      } catch {
+        showToast('تعذر النسخ تلقائيًا');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function toggleReadingMode(force) {
+      const next = typeof force === 'boolean' ? force : !document.body.classList.contains('reading-active');
+      document.body.classList.toggle('reading-active', next);
+    }
+
+    // ==================== 5. SCRATCH-OFF SURPRISE CARDS ====================
+    const SURPRISE_POOL = [
+      'أنتي أحلى حاجة حصلتلي في 2025 و2026 وكل سنة ✨',
+      'وعد مني أفضل جنبك وسندك مهما الدنيا لفت بينا 💍',
+      'وجودك في حياتي هو السكن والأمان اللي قلبي كان بيدور عليه 🏡',
+      'ضحكتك لوحدها تكفي تخليني أسعد إنسان في الدنيا 😊',
+      'لو الدنيا قفلت في وشك، أنا دايماً بابك المفتوح وظهرك الثابت ❤️',
+      'يا ست البنات يا مرامز، غلاوتك جوايا ملهاش حدود 👑',
+      'شراكة عمر كاملة بنبنيها خطوة بخطوة بحب واحترام ووفاء 🌹',
+      'عوض ربنا ليا اللي خلى قلبي يرتاح ويطمن للأبد 💖'
+    ];
+    let activeSurprises = [];
+    let surpriseCursor = 0;
+
+    function pickNextSurprises() {
+      activeSurprises = [0, 1, 2].map((i) => SURPRISE_POOL[(surpriseCursor + i) % SURPRISE_POOL.length]);
+      surpriseCursor = (surpriseCursor + 3) % SURPRISE_POOL.length;
+    }
+
+    function renderScratchCards() {
+      const grid = document.getElementById('scratchGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      activeSurprises.forEach((msg, idx) => {
+        const card = document.createElement('div');
+        card.className = 'relative h-44 rounded-2xl overflow-hidden border border-amber-200/30 bg-gradient-to-br from-[#4d091b] to-[#1a0309] shadow-xl flex items-center justify-center p-5 text-center select-none';
+        card.innerHTML = `
+          <div class="space-y-2">
+            <span class="text-xs font-bold text-amber-300">مفاجأة #${idx + 1}</span>
+            <p class="font-editorial text-xl sm:text-2xl text-amber-50 leading-relaxed">${msg}</p>
+          </div>
+          <canvas id="scratch-${idx}" class="scratch-canvas absolute inset-0 w-full h-full"></canvas>
+        `;
+        grid.appendChild(card);
+        initScratchCanvas(idx);
+      });
+    }
+
+    function initScratchCanvas(idx) {
+      const canvas = document.getElementById(`scratch-${idx}`);
+      if (!canvas || !canvas.parentElement) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const w = Math.max(240, rect.width || 300);
+      const h = Math.max(150, rect.height || 176);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const c = canvas.getContext('2d');
+      if (!c) return;
+      c.scale(dpr, dpr);
+
+      const grad = c.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#7f1d1d');
+      grad.addColorStop(0.5, '#c48b3f');
+      grad.addColorStop(1, '#4c0519');
+      c.fillStyle = grad;
+      c.fillRect(0, 0, w, h);
+
+      c.strokeStyle = 'rgba(255, 243, 220, 0.35)';
+      c.lineWidth = 1.5;
+      c.strokeRect(8, 8, w - 16, h - 16);
+
+      c.fillStyle = '#fff5e4';
+      c.font = '700 18px Cairo, sans-serif';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText('خربشي هنا ✨', w / 2, h / 2 - 10);
+      c.font = '600 12px Cairo, sans-serif';
+      c.fillStyle = 'rgba(255, 245, 228, 0.85)';
+      c.fillText('اسحبي بصباعك أو الماوس', w / 2, h / 2 + 16);
+
+      let scratching = false;
+      let strokes = 0;
+
+      function pos(e) {
+        const r = canvas.getBoundingClientRect();
+        const pt = e.touches?.[0] || e.changedTouches?.[0] || e;
+        return { x: pt.clientX - r.left, y: pt.clientY - r.top };
+      }
+
+      function scratch(e) {
+        if (!scratching) return;
+        const { x, y } = pos(e);
+        c.globalCompositeOperation = 'destination-out';
+        c.beginPath();
+        c.arc(x, y, 24, 0, Math.PI * 2);
+        c.fill();
+        strokes++;
+        if (strokes > 28) {
+          canvas.style.transition = 'opacity 0.5s ease';
+          canvas.style.opacity = '0';
+          setTimeout(() => { canvas.style.pointerEvents = 'none'; }, 500);
+        }
+      }
+
+      canvas.addEventListener('mousedown', (e) => { scratching = true; scratch(e); });
+      window.addEventListener('mouseup', () => { scratching = false; });
+      canvas.addEventListener('mousemove', scratch);
+      canvas.addEventListener('touchstart', (e) => { e.preventDefault(); scratching = true; scratch(e); }, { passive: false });
+      canvas.addEventListener('touchmove', (e) => { e.preventDefault(); scratch(e); }, { passive: false });
+      canvas.addEventListener('touchend', () => { scratching = false; });
+    }
+
+    function shuffleSurprises() {
+      pickNextSurprises();
+      renderScratchCards();
+      showerHearts(14);
+      showToast('مفاجآت جديدة جاهزة.. خربشيهم ✨');
+    }
+
+    function resetScratchCards() {
+      renderScratchCards();
+      showToast('تمت إعادة تغطية الكروت');
+    }
+
+    pickNextSurprises();
+    renderScratchCards();
+
+    // ==================== 6. SIX 3x2 FLIP CARDS ====================
+    const TRAIT_CARDS = [
+      {
+        title: 'حلاوة ضحكتك',
+        shortPhrase: 'بحب ضحكتك',
+        reasons: [
+          'عشان ضحكتك بتشيل أي هم من قلبي وبتخلي الدنيا تنور في عيني كأنها أول مرة.',
+          'عشان لما بتضحكي من قلبك بحس إن ربنا راضي عني وإن كل تعب هان.'
+        ]
+      },
+      {
+        title: 'فهمك ليا من غير كلام',
+        shortPhrase: 'بتفهميني من غير كلام',
+        reasons: [
+          'عشان بتلقطي نبرة صوتي من أول كلمة وبتعرفي إمتى أكون محتاج أتكلم وإمتى أكون محتاج أرتاح.',
+          'عشان تفاهمنا بيوفر عليا ألف شرح وبيحسسني إن في حد حاسس بيا بجد.'
+        ]
+      },
+      {
+        title: 'قلبك الطيب',
+        shortPhrase: 'طيبة قلبك',
+        reasons: [
+          'عشان قلبك نضيف وحنين ومفيش فيه ذرة قسوة، وده بيخليني أحترمك وأحبك أكتر كل يوم.',
+          'عشان حنيتك بتطبطب عليا حتى وأنا بعيد يا أحلى أم رحاب.'
+        ]
+      },
+      {
+        title: 'دلعك وشقاوتك',
+        shortPhrase: 'دلعك',
+        reasons: [
+          'عشان دلعك عليا بيخليني عايز أدلعك أكتر وأكتر وأشوفك دايماً مبسوطة.',
+          'عشان شقاوتك بتكسر أي جدية وبتخلي علاقتنا مليانة روح وحياة.'
+        ]
+      },
+      {
+        title: 'وجودك جنبي',
+        shortPhrase: 'وجودك أمان',
+        reasons: [
+          'عشان مجرد إحساسي إنك في ضهري بيخليني أواجه أي حاجة وأنا مطمن.',
+          'عشان وجودك في يومي بقى زي النفس اللي بيحييني.'
+        ]
+      },
+      {
+        title: 'غلاوتك في حياتي',
+        shortPhrase: 'عوض ربنا ليا',
+        reasons: [
+          'عشان من ساعة ما دخلتي حياتي عوضتيني عن حاجات كتير كانت ناقصاني وعرفتيني يعني إيه حب بجد.',
+          'عشان يا مرامز يا ست البنات، مفيش كلمة واحدة تكفي توصف قيمتك عندي.'
+        ]
+      }
+    ];
+    const traitState = TRAIT_CARDS.map(() => ({ flipped: false, reasonIdx: 0 }));
+
+    function renderTraitsGrid() {
+      const grid = document.getElementById('traitsGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      TRAIT_CARDS.forEach((item, i) => {
+        const st = traitState[i];
+        const wrap = document.createElement('div');
+        wrap.className = 'flip-perspective cursor-pointer';
+        wrap.innerHTML = `
+          <div id="trait-${i}" class="flip-card ${st.flipped ? 'is-flipped' : ''}" onclick="handleTraitClick(${i})">
+            <div class="flip-inner min-h-[195px]">
+              <div class="flip-face burgundy-card rounded-3xl p-6 min-h-[195px] flex flex-col items-center justify-center text-center gap-2.5 border border-amber-200/30">
+                <span class="text-[11px] font-bold text-amber-300/85">${item.title}</span>
+                <h3 class="font-editorial text-3xl font-bold text-amber-100">${item.shortPhrase}</h3>
+                <span class="text-[11px] text-rose-200/70">دوسي عشان تعرفي السبب</span>
+              </div>
+              <div class="flip-face flip-back absolute inset-0 rounded-3xl p-6 flex flex-col items-center justify-center text-center gap-3 bg-gradient-to-br from-[#630b22] to-[#23030b] border border-amber-300/55 shadow-2xl">
+                <span class="text-[11px] font-bold text-amber-300">${item.shortPhrase} • ${st.reasonIdx + 1}/${item.reasons.length}</span>
+                <p class="font-editorial text-xl text-amber-50 leading-relaxed">${item.reasons[st.reasonIdx]}</p>
+                <span class="text-[11px] text-rose-200/75">دوسي تاني لسبب كمان</span>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(wrap);
+      });
+    }
+
+    function handleTraitClick(i) {
+      const st = traitState[i];
+      if (!st.flipped) st.flipped = true;
+      else st.reasonIdx = (st.reasonIdx + 1) % TRAIT_CARDS[i].reasons.length;
+      renderTraitsGrid();
+    }
+    renderTraitsGrid();
+
+    // ==================== 7. SIX BURGUNDY V-FLAP MOOD ENVELOPES (localStorage) ====================
+    const MOOD_STORAGE_KEY = 'maryoma_opened_moods_v1';
+    const MOOD_ENVELOPES = [
+      {
+        mood: 'لما تبقي تعبانة ومالكيش مزاج',
+        emoji: '🤍',
+        message: 'حقك ترتاحي ومش لازم تعملي أي حاجة دلوقتي. سيبي الدنيا بكل دوشة فيها على جنب، وأنا هنا أسمعك وأطمنك لحد ما نفسك تهدى وترجعي أحسن.'
+      },
+      {
+        mood: 'لما أكون وحشتك',
+        emoji: '💛',
+        message: 'طب ما أنتي كمان وحشاني أكتر ما تتخيلي! كل ثانية بتعدي وأنا شايلك جوايا، وبستنى اللحظة اللي أشوفك فيها وأقولك إنك أغلى حاجة في دنيتي.'
+      },
+      {
+        mood: 'لما تبقي مضايقة',
+        emoji: '🌹',
+        message: 'لو في حاجة تقيلة على قلبك احكيها أو اسكتي براحتك.. المهم تعرفي إنك مش لوحدك، وإن أي ضيق بيعدي طول ما إحنا سند لبعض.'
+      },
+      {
+        mood: 'لما تبقي مبسوطة ورايقة',
+        emoji: '✨',
+        message: 'يا رب دايماً رايقة وقلبك منور كده! فرحتك عندي بالدنيا كلها، ويارب أكون دايماً السبب في إنك تبتسمي من قلبك.'
+      },
+      {
+        mood: 'لما تحسي إنك مش واثقة في نفسك',
+        emoji: '👑',
+        message: 'لو عينك نسيت تشوف قيمتك، تعالي بصي لنفسك بعيوني.. أنتي ست البنات، وجمالك وقلبك وعقلك يخلوا أي حد يفتخر بيكي.'
+      },
+      {
+        mood: 'لما أزعلك',
+        emoji: '💌',
+        message: 'حقك على راسي يا روح قلبي، وزعلك عمره ما يهون عليا أبدًا. أنا آسف من كل قلبي، ومهما حصل غلاوتك عندي ثابتة ومش بتتغير.'
+      }
+    ];
+
+    function loadOpenedMoods() {
+      try {
+        const raw = localStorage.getItem(MOOD_STORAGE_KEY);
+        const parsed = JSON.parse(raw || '[]');
+        return new Set(Array.isArray(parsed) ? parsed : []);
+      } catch {
+        return new Set();
+      }
+    }
+    const openedMoods = loadOpenedMoods();
+
+    function saveOpenedMoods() {
+      try {
+        localStorage.setItem(MOOD_STORAGE_KEY, JSON.stringify([...openedMoods]));
+      } catch {}
+    }
+
+    function renderMoodEnvelopes() {
+      const grid = document.getElementById('moodsGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      MOOD_ENVELOPES.forEach((env, idx) => {
+        const isOpened = openedMoods.has(idx);
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.onclick = () => openMoodModal(idx);
+        card.className = 'mood-envelope-card group';
+        card.innerHTML = `
+          <div class="mood-envelope flex items-center justify-center">
+            <div class="mood-flap"></div>
+            ${isOpened ? '<span class="mood-opened-badge">انفتحت ✓</span>' : ''}
+            <div class="mood-seal">♡</div>
+          </div>
+          <span class="text-sm font-bold text-amber-100 group-hover:text-amber-300 transition">${env.mood}</span>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openMoodModal(idx) {
+      const env = MOOD_ENVELOPES[idx];
+      if (!env) return;
+      openedMoods.add(idx);
+      saveOpenedMoods();
+      renderMoodEnvelopes();
+      const icon = document.getElementById('moodModalIcon');
+      const title = document.getElementById('moodModalTitle');
+      const msg = document.getElementById('moodModalMessage');
+      if (icon) icon.textContent = env.emoji;
+      if (title) title.textContent = env.mood;
+      if (msg) msg.textContent = env.message;
+      const modal = document.getElementById('moodModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      showerHearts(10);
+    }
+
+    function closeMoodModal() {
+      const modal = document.getElementById('moodModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+    renderMoodEnvelopes();
+
+    // ==================== 7B. HER PROMISE ("وعد مريومه" localStorage) ====================
+    const HER_PROMISE_KEY = 'maryoma_her_promise_v1';
+
+    function syncHerPromiseUI(promiseText) {
+      const input = document.getElementById('herPromiseInput');
+      const preview = document.getElementById('herPromisePreview');
+      const badge = document.getElementById('herPromiseBadge');
+      const cleaned = String(promiseText || '').trim();
+
+      if (input && document.activeElement !== input) {
+        input.value = cleaned;
+      }
+      if (preview) {
+        preview.textContent = cleaned
+          ? `«${cleaned}»`
+          : 'لسه مفيش وعد متسجل.. اكتبي وعدك في الخانة اللي جنبك واحفظيه.';
+      }
+      if (badge) {
+        badge.textContent = cleaned ? 'محفوظ ✓' : 'في انتظار وعدك';
+      }
+    }
+
+    function loadHerPromise() {
+      try {
+        const saved = localStorage.getItem(HER_PROMISE_KEY) || '';
+        syncHerPromiseUI(saved);
+      } catch {
+        syncHerPromiseUI('');
+      }
+    }
+
+    function saveHerPromise() {
+      const input = document.getElementById('herPromiseInput');
+      if (!input) return;
+      const cleaned = input.value.trim();
+      if (!cleaned) {
+        showToast('اكتبي وعدك الأول يا مريومه ❤️');
+        input.focus();
+        return;
+      }
+      try {
+        localStorage.setItem(HER_PROMISE_KEY, cleaned);
+      } catch {}
+      syncHerPromiseUI(cleaned);
+      showerHearts(12);
+      showToast('اتحفظ وعدك يا أحلى مريومه ❤️');
+    }
+
+    function focusHerPromise() {
+      const input = document.getElementById('herPromiseInput');
+      if (!input) return;
+      input.focus();
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function clearHerPromise() {
+      try {
+        localStorage.removeItem(HER_PROMISE_KEY);
+      } catch {}
+      const input = document.getElementById('herPromiseInput');
+      if (input) input.value = '';
+      syncHerPromiseUI('');
+      showToast('تم مسح الوعد');
+    }
+    loadHerPromise();
+
+    // ==================== 8. GPS RADAR MAP ====================
+    const radarCanvas = document.getElementById('gpsRadarCanvas');
+    const radarCtx = radarCanvas ? radarCanvas.getContext('2d') : null;
+    let radarAngle = 0;
+
+    function resizeRadar() {
+      try {
+        if (!radarCanvas || !radarCtx) return;
+        const rect = radarCanvas.getBoundingClientRect();
+        const w = Math.max(240, rect.width || 400);
+        const h = Math.max(180, rect.height || 260);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        radarCanvas.width = w * dpr;
+        radarCanvas.height = h * dpr;
+        radarCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      } catch {}
+    }
+    window.addEventListener('resize', resizeRadar);
+    resizeRadar();
+
+    function drawRadar() {
+      try {
+        if (radarCanvas && radarCtx) {
+          const w = radarCanvas.clientWidth || 400;
+          const h = radarCanvas.clientHeight || 260;
+          const cx = w / 2;
+          const cy = h / 2;
+          const maxR = Math.hypot(cx, cy);
+
+          radarCtx.clearRect(0, 0, w, h);
+          radarCtx.strokeStyle = 'rgba(243, 213, 165, 0.08)';
+          radarCtx.lineWidth = 1;
+          for (let x = 0; x < w; x += 34) {
+            radarCtx.beginPath();
+            radarCtx.moveTo(x, 0);
+            radarCtx.lineTo(x, h);
+            radarCtx.stroke();
+          }
+          for (let y = 0; y < h; y += 34) {
+            radarCtx.beginPath();
+            radarCtx.moveTo(0, y);
+            radarCtx.lineTo(w, y);
+            radarCtx.stroke();
+          }
+
+          [0.18, 0.34, 0.52, 0.72].forEach((ratio) => {
+            radarCtx.beginPath();
+            radarCtx.arc(cx, cy, Math.min(w, h) * ratio, 0, Math.PI * 2);
+            radarCtx.strokeStyle = 'rgba(243, 213, 165, 0.2)';
+            radarCtx.stroke();
+          });
+
+          radarAngle = (radarAngle + 0.02) % (Math.PI * 2);
+          const sweep = radarCtx.createConicGradient(radarAngle, cx, cy);
+          sweep.addColorStop(0, 'rgba(243, 213, 165, 0.28)');
+          sweep.addColorStop(0.16, 'rgba(159, 18, 57, 0.14)');
+          sweep.addColorStop(0.17, 'rgba(159, 18, 57, 0)');
+          sweep.addColorStop(1, 'rgba(159, 18, 57, 0)');
+          radarCtx.fillStyle = sweep;
+          radarCtx.beginPath();
+          radarCtx.arc(cx, cy, maxR, 0, Math.PI * 2);
+          radarCtx.fill();
+        }
+      } catch {}
+      requestAnimationFrame(drawRadar);
+    }
+    drawRadar();
+
+    function locateHeartPin() {
+      resizeRadar();
+      document.getElementById('gpsRevealBox')?.classList.remove('hidden');
+      showerHearts(16);
+      showToast('مكانك الحقيقي في قلبي يا مريومه ❤️');
+    }
+
+    // ==================== 9. CLEAN 6-PHOTO POLAROID GALLERY ====================
+    const PHOTOS = [
+      { src: 'photo1.jpg', caption: 'أول صورة سوا ❤️', tilt: '-2deg', loaded: true },
+      { src: 'photo2.jpg', caption: 'ضحكتك الحلوة ✨', tilt: '1.6deg', loaded: true },
+      { src: 'photo3.jpg', caption: 'أحلى يوم في حياتي', tilt: '-1.4deg', loaded: true },
+      { src: 'photo4.jpg', caption: 'دايماً مع بعض 💕', tilt: '2deg', loaded: true },
+      { src: 'photo5.jpg', caption: 'ذكرياتنا الجميلة', tilt: '-1deg', loaded: true },
+      { src: 'photo6.jpg', caption: 'يا ست البنات 🌹', tilt: '1.8deg', loaded: true }
+    ];
+    let lightboxIdx = -1;
+
+    function renderAlbum() {
+      const grid = document.getElementById('albumGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      PHOTOS.forEach((p, i) => {
+        const card = document.createElement('div');
+        card.className = 'polaroid-frame';
+        card.style.transform = `rotate(${p.tilt})`;
+        card.innerHTML = `
+          <div class="relative aspect-square rounded-xl overflow-hidden bg-[#2b050d]">
+            ${p.loaded ? `
+              <img src="${p.src}" alt="${p.caption}" class="w-full h-full object-cover cursor-pointer" onclick="openLightbox(${i})" onerror="markPhotoMissing(${i})" />
+            ` : `
+              <label class="w-full h-full flex flex-col items-center justify-center cursor-pointer text-amber-200/85 hover:bg-white/5 transition text-2xl">
+                ❤️
+                <input type="file" accept="image/*" class="hidden" onchange="previewPhoto(event, ${i})" />
+              </label>
+            `}
+          </div>
+          <p class="mt-3 text-center text-sm font-bold text-[#2c050e]">${p.caption}</p>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function markPhotoMissing(i) {
+      if (!PHOTOS[i]) return;
+      PHOTOS[i].loaded = false;
+      renderAlbum();
+    }
+
+    function previewPhoto(e, i) {
+      const file = e.target.files?.[0];
+      if (!file || !PHOTOS[i]) return;
+      PHOTOS[i].src = URL.createObjectURL(file);
+      PHOTOS[i].loaded = true;
+      renderAlbum();
+    }
+
+    function openLightbox(i) {
+      if (!PHOTOS[i]?.loaded) return;
+      lightboxIdx = i;
+      const img = document.getElementById('lightboxImage');
+      const title = document.getElementById('lightboxTitle');
+      if (img) img.src = PHOTOS[i].src;
+      if (title) title.textContent = PHOTOS[i].caption;
+      const m = document.getElementById('lightboxModal');
+      if (m) {
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+    }
+
+    function closeLightbox() {
+      const m = document.getElementById('lightboxModal');
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+      lightboxIdx = -1;
+    }
+
+    function stepLightbox(dir) {
+      if (lightboxIdx < 0) return;
+      const n = PHOTOS.length;
+      for (let s = 1; s <= n; s++) {
+        const cand = (lightboxIdx + dir * s + n) % n;
+        if (PHOTOS[cand].loaded) {
+          openLightbox(cand);
+          return;
+        }
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      const m = document.getElementById('lightboxModal');
+      if (!m || m.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') stepLightbox(1);
+      if (e.key === 'ArrowRight') stepLightbox(-1);
+    });
+    renderAlbum();
+
+    // ==================== 10. 4-VIDEO MEMORIES SECTION ====================
+    const VIDEOS = [
+      { src: 'video1.mp4', caption: 'لحظة حلوة لينا سوا 🎥❤️' },
+      { src: 'video2.mp4', caption: 'ضحكتنا اللي بتنور الدنيا ✨' },
+      { src: 'video3.mp4', caption: 'أجمل ذكرياتنا مع بعض 💕' },
+      { src: 'video4.mp4', caption: 'عقبال العمر كله سوا 🌹' }
+    ];
+
+    function renderVideos() {
+      const grid = document.getElementById('videosGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      VIDEOS.forEach((v, i) => {
+        const card = document.createElement('div');
+        card.className = 'burgundy-card rounded-3xl p-4 space-y-3';
+        card.innerHTML = `
+          <div class="relative aspect-video rounded-2xl overflow-hidden bg-black/65 flex items-center justify-center">
+            <video id="vid-${i}" src="${v.src}" controls playsinline class="w-full h-full object-cover" onerror="handleVidError(${i})"></video>
+            <div id="vid-fb-${i}" class="hidden absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#4d091b]/95 to-black/95">
+              <span class="text-3xl">🎬</span>
+              <label class="cursor-pointer px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-xs font-bold text-white transition">
+                تشغيل فيديو
+                <input type="file" accept="video/*" class="hidden" onchange="previewVid(event, ${i})" />
+              </label>
+            </div>
+          </div>
+          <p class="text-center text-sm font-bold text-amber-100">${v.caption}</p>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function handleVidError(i) {
+      document.getElementById(`vid-${i}`)?.classList.add('hidden');
+      document.getElementById(`vid-fb-${i}`)?.classList.remove('hidden');
+    }
+
+    function previewVid(e, i) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const vid = document.getElementById(`vid-${i}`);
+      if (!vid) return;
+      vid.src = URL.createObjectURL(file);
+      vid.classList.remove('hidden');
+      document.getElementById(`vid-fb-${i}`)?.classList.add('hidden');
+      vid.play().catch(() => {});
+    }
+    renderVideos();
+
+    // ==================== 11. REASONS GENERATOR (localStorage) ====================
+    const REASONS_STORAGE_KEY = 'maryoma_custom_reasons_v1';
+    const DEFAULT_REASONS = [
+      'عشان وجودك في حياتي هو أحلى صدفة وأكبر نعمة ✨',
+      'عشان ضحكتك بتشيل أي هم من قلبي وبتنور أيامي ❤️',
+      'عشان عوضتيني عن حاجات كتير بقلبك الطيب 💕',
+      'عشان يا أحلى أم رحاب ويا مرامز، غلاوتك جوايا ملهاش حدود 👑',
+      'عشان بتفهميني من غير كلام وبتحسي بيا في كل وقت 🌹'
+    ];
+
+    function loadReasonsList() {
+      try {
+        const extra = JSON.parse(localStorage.getItem(REASONS_STORAGE_KEY) || '[]');
+        return Array.isArray(extra) ? [...DEFAULT_REASONS, ...extra] : [...DEFAULT_REASONS];
+      } catch {
+        return [...DEFAULT_REASONS];
+      }
+    }
+    let reasonsList = loadReasonsList();
+    let reasonCursor = 0;
+
+    function cycleReason() {
+      if (!reasonsList.length) return;
+      reasonCursor = (reasonCursor + 1) % reasonsList.length;
+      const el = document.getElementById('reasonDisplay');
+      if (el) el.textContent = reasonsList[reasonCursor];
+    }
+
+    function addCustomReason() {
+      const input = document.getElementById('customReasonInput');
+      if (!input) return;
+      const val = input.value.trim();
+      if (!val) return;
+      try {
+        const prev = JSON.parse(localStorage.getItem(REASONS_STORAGE_KEY) || '[]');
+        const next = Array.isArray(prev) ? [...prev, val] : [val];
+        localStorage.setItem(REASONS_STORAGE_KEY, JSON.stringify(next));
+      } catch {}
+      reasonsList = loadReasonsList();
+      reasonCursor = reasonsList.length - 1;
+      const el = document.getElementById('reasonDisplay');
+      if (el) el.textContent = val;
+      input.value = '';
+      showToast('تم حفظ السبب الجديد ❤️');
+    }
+
+    // ==================== 12. HEARTS & TOAST ====================
+    function showerHearts(count = 24) {
+      const glyphs = ['❤️', '💖', '✨', '🌹', '💛'];
+      const ox = window.innerWidth / 2;
+      const oy = window.innerHeight * 0.65;
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'love-particle';
+        el.textContent = glyphs[i % glyphs.length];
+        el.style.left = ox + 'px';
+        el.style.top = oy + 'px';
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 80 + Math.random() * 240;
+        el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--dy', `${Math.sin(angle) * dist - 90}px`);
+        el.style.setProperty('--rot', `${Math.floor(Math.random() * 120 - 60)}deg`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1300);
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const bar = document.getElementById('toastBar');
+      if (!bar) return;
+      bar.textContent = msg;
+      bar.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => bar.classList.add('opacity-0'), 2700);
+    }
+  </script>
+</body>
+</html>
